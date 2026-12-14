@@ -1,2 +1,3 @@
 productId,name,category,currentStock,minimumStockLevel,unitPrice,supplierName,supplierLeadTimeDays,dateAdded
 P101,Wireless Mouse,Electronics,38,10,599.0,Logitech,5,2026-11-24
+111,Bottle,Kitchen,5,10,300.0,Milton,3,2026-12-13

@@ -1,3 +1,9 @@
+    import java.awt.GraphicsEnvironment;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.sql.SQLException;
+import java.util.Scanner;
+
 import config.DatabaseConfig;
 import dao.AnalyticsDAO;
 import dao.ProductDAO;
@@ -16,12 +22,6 @@ import ui.PredictionMenu;
 import ui.ProductManagementMenu;
 import ui.ReorderManagementMenu;
 import ui.SalesManagementMenu;
-
-import java.awt.GraphicsEnvironment;
-import java.io.IOException;
-import java.nio.file.Path;
-import java.sql.SQLException;
-import java.util.Scanner;
 
 /** Starts DemandZ in either GUI mode or terminal CLI mode. */
 public class Main {
