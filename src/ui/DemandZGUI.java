@@ -19,6 +19,7 @@ import storage.FileStorage;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableRowSorter;
@@ -210,9 +211,13 @@ public class DemandZGUI extends JFrame {
     }
 
     private void styleNav(JButton button, boolean selected) {
-        button.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        button.setForeground(selected ? WHITE : new Color(214, 226, 217));
+        button.setUI(new BasicButtonUI());
+        button.setFont(new Font("SansSerif", Font.BOLD, 14));
+        button.setForeground(WHITE);
         button.setBackground(selected ? FOREST_LIGHT : FOREST);
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
+        button.setBorderPainted(false);
         button.setFocusPainted(false);
         button.setBorder(new EmptyBorder(12, 12, 12, 8));
         button.setHorizontalAlignment(SwingConstants.LEFT);
@@ -334,7 +339,7 @@ public class DemandZGUI extends JFrame {
         JPanel toolbar = analysisToolbar("Suggested quantities based on recent demand");
         reorderToolbar = toolbar;
         ((JButton) toolbar.getClientProperty("run")).setText("Refresh");
-        JCheckBox urgentOnly = new JCheckBox("Needs attention only"); urgentOnly.setOpaque(false); urgentOnly.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        JCheckBox urgentOnly = new JCheckBox("Needs attention only"); urgentOnly.setOpaque(false); urgentOnly.setForeground(INK); urgentOnly.setFont(new Font("SansSerif", Font.BOLD, 12));
         reorderNeedsAttention = urgentOnly;
         toolbar.add(urgentOnly, BorderLayout.EAST);
         reorderModel = model("ID", "Product", "Stock", "Avg / day", "Lead days", "Safety stock", "Reorder point", "Target stock", "Suggested order", "Days left", "Status");
@@ -363,7 +368,9 @@ public class DemandZGUI extends JFrame {
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0)); controls.setOpaque(false);
         JLabel daysLabel = new JLabel("Period"); daysLabel.setForeground(MUTED);
         JComboBox<Integer> days = new JComboBox<>(new Integer[]{7, 30, 90}); days.setSelectedItem(30);
-        days.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        days.setFont(new Font("SansSerif", Font.BOLD, 12));
+        days.setForeground(INK);
+        days.setBackground(WHITE);
         JButton run = primaryButton("Update");
         controls.add(daysLabel); controls.add(days); controls.add(run); bar.add(controls, BorderLayout.CENTER);
         bar.putClientProperty("days", days); bar.putClientProperty("run", run);
@@ -632,9 +639,9 @@ public class DemandZGUI extends JFrame {
     private JPanel cardPanel() { JPanel p = new JPanel(); p.setBackground(WHITE); p.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LINE), new EmptyBorder(16, 16, 16, 16))); return p; }
     private JLabel sectionTitle(String text) { JLabel l = new JLabel(text); l.setFont(new Font("SansSerif", Font.BOLD, 15)); l.setForeground(INK); return l; }
     private JLabel stateLabel(String text) { JLabel l = new JLabel(text); l.setForeground(MUTED); l.setFont(new Font("SansSerif", Font.PLAIN, 12)); l.setBorder(new EmptyBorder(10, 4, 2, 4)); return l; }
-    private JTextField searchField(String placeholder) { JTextField f = new JTextField(); f.putClientProperty("JTextField.placeholderText", placeholder); f.setToolTipText(placeholder); f.setFont(new Font("SansSerif", Font.PLAIN, 13)); f.setPreferredSize(new Dimension(240, 38)); f.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LINE), new EmptyBorder(6, 10, 6, 10))); return f; }
-    private JButton primaryButton(String text) { JButton b = new JButton(text); b.setFont(new Font("SansSerif", Font.BOLD, 12)); b.setForeground(WHITE); b.setBackground(ORANGE); b.setFocusPainted(false); b.setBorder(new EmptyBorder(10, 14, 10, 14)); b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); return b; }
-    private JButton secondaryButton(String text) { JButton b = new JButton(text); b.setFont(new Font("SansSerif", Font.BOLD, 12)); b.setForeground(INK); b.setBackground(WHITE); b.setFocusPainted(false); b.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LINE), new EmptyBorder(9, 13, 9, 13))); b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); return b; }
+    private JTextField searchField(String placeholder) { JTextField f = new JTextField(); f.putClientProperty("JTextField.placeholderText", placeholder); f.setToolTipText(placeholder); f.setFont(new Font("SansSerif", Font.PLAIN, 13)); f.setForeground(INK); f.setCaretColor(INK); f.setBackground(WHITE); f.setOpaque(true); f.setPreferredSize(new Dimension(240, 38)); f.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LINE), new EmptyBorder(6, 10, 6, 10))); return f; }
+    private JButton primaryButton(String text) { JButton b = new JButton(text); b.setUI(new BasicButtonUI()); b.setFont(new Font("SansSerif", Font.BOLD, 12)); b.setForeground(WHITE); b.setBackground(ORANGE); b.setOpaque(true); b.setContentAreaFilled(true); b.setBorderPainted(false); b.setFocusPainted(false); b.setBorder(new EmptyBorder(10, 14, 10, 14)); b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); return b; }
+    private JButton secondaryButton(String text) { JButton b = new JButton(text); b.setUI(new BasicButtonUI()); b.setFont(new Font("SansSerif", Font.BOLD, 12)); b.setForeground(INK); b.setBackground(WHITE); b.setOpaque(true); b.setContentAreaFilled(true); b.setBorderPainted(true); b.setFocusPainted(false); b.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LINE), new EmptyBorder(9, 13, 9, 13))); b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); return b; }
     private String fmt(Number n) { return n == null ? "—" : String.format("%.1f", n.doubleValue()); }
     private void showInfo(String message) { JOptionPane.showMessageDialog(this, message, "DemandX", JOptionPane.INFORMATION_MESSAGE); }
     private void showDataError(String title, Exception ex) { statusLabel.setText(title + ": " + ex.getMessage()); JOptionPane.showMessageDialog(this, ex.getMessage(), title, JOptionPane.ERROR_MESSAGE); }
